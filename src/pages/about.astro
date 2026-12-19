@@ -1,36 +1,21 @@
 ---
-import { getEntry, render } from "astro:content";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
-import Footer from "@/components/Footer.astro";
-import config from "@/config";
-
-const about = await getEntry("pages", "about");
-
-if (!about) {
-  throw new Error(
-    "Missing content entry: `about.md` or `about.mdx` in `src/content/pages/`"
-  );
-}
-
-const { Content } = await render(about);
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Link from "@components/Link.astro";
+import { ABOUT } from "@consts";
 ---
 
-<Layout
-  title={`${about.data.title} | ${config.site.title}`}
-  description={about.data.description}
-  ogImage={about.data.ogImage}
-  canonicalURL={about.data.canonicalURL}
->
-  <Header />
-
-  <Breadcrumb />
-
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
-  </Main>
-
-  <Footer />
-</Layout>
+<PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+  <Container>
+    <h4 class="animate font-semibold text-black">소개</h4>
+    <article class="animate mt-8 space-y-4">
+      <p>안녕하세요, <strong>dohoo</strong>입니다.</p>
+      <p>
+        이 블로그에는 개발하면서 배운 것, 문제를 해결한 과정, 나중에 다시 찾아볼 메모를 기록합니다.
+      </p>
+      <p>
+        GitHub: <Link href="https://github.com/dohoo" external>github.com/dohoo</Link>
+      </p>
+    </article>
+  </Container>
+</PageLayout>

@@ -11,34 +11,18 @@ media_folder: public/images
 public_folder: /images
 
 collections:
-  - name: posts
+  - name: blog
     label: 글
     label_singular: 글
-    folder: src/content/posts
+    folder: src/content/blog
     create: true
     slug: "{{slug}}"
     extension: md
     format: frontmatter
-    sortable_fields: [pubDatetime, title]
-    summary: "{{title}} ({{pubDatetime | date('YYYY-MM-DD')}})"
+    sortable_fields: [date, title]
     fields:
       - { label: 제목, name: title, widget: string }
       - { label: 설명, name: description, widget: string }
-      - { label: 작성일, name: pubDatetime, widget: datetime }
-      - { label: 수정일, name: modDatetime, widget: datetime, required: false }
-      - { label: 작성자, name: author, widget: string, default: dohoo }
-      - { label: 태그, name: tags, widget: list, default: [일상] }
-      - { label: 첫 화면에 고정, name: featured, widget: boolean, default: false }
+      - { label: 작성일, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
       - { label: 임시저장(비공개), name: draft, widget: boolean, default: false }
       - { label: 본문, name: body, widget: markdown }
-
-  - name: pages
-    label: 페이지
-    files:
-      - name: about
-        label: About
-        file: src/content/pages/about.md
-        fields:
-          - { label: 제목, name: title, widget: string }
-          - { label: 설명, name: description, widget: string, required: false }
-          - { label: 본문, name: body, widget: markdown }
